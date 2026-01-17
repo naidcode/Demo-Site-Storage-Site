@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Portfolio - Demo Sites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 20px;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .grid {
+            display: grid;
+            height: 400px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: #f2ffff;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 90%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(0, 0, 0, 0.03));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #ffffff;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-1 .icon-wrapper {
+            background: linear-gradient(135deg, #d4a574, #b8946a);
+        }
+
+        .card-2 .icon-wrapper {
+            background: linear-gradient(135deg, #0066CC, #004C99);
+        }
+
+        .card-3 .icon-wrapper {
+            background: linear-gradient(135deg, #00D9FF, #FF6B00);
+        }
+
+        .card-4 .icon-wrapper {
+            background: linear-gradient(135deg, #FF6B35, #004E89);
+        }
+
+        .card h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #666666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-1 .card-tag {
+            background: rgba(212, 165, 116, 0.15);
+            color: #b8946a;
+        }
+
+        .card-2 .card-tag {
+            background: rgba(0, 102, 204, 0.15);
+            color: #0066CC;
+        }
+
+        .card-3 .card-tag {
+            background: rgba(0, 217, 255, 0.15);
+            color: #00D9FF;
+        }
+
+        .card-4 .card-tag {
+            background: rgba(255, 107, 53, 0.15);
+            color: #FF6B35;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .header p {
+                font-size: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+          
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Website Portfolio</h1>
+            <p>Click on any card to view the demo website</p>
+        </div>
+
+        <div class="grid">
+            <a href="https://salon-demo-site.vercel.app/" class="card card-1">
+                <div class="icon-wrapper">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h2>Salon Website</h2>
+                <p>Premium beauty salon with services, pricing plans, and booking system</p>
+                <span class="card-tag">Beauty & Wellness</span>
+            </a>
+
+            <a href="https://health-care-demo-site.vercel.app/" class="card card-2">
+                <div class="icon-wrapper">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h2>Clinic Website</h2>
+                <p>Healthcare clinic with doctor info, services, and appointment booking</p>
+                <span class="card-tag">Healthcare</span>
+            </a>
+
+            <a href="https://gym-demo-website-beta.vercel.app/" class="card card-3">
+                <div class="icon-wrapper">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h2>Gym Website</h2>
+                <p>Fitness center with membership plans, trainers, and transformation stories</p>
+                <span class="card-tag">Fitness</span>
+            </a>
+
+            <a href="https://travel-agency-demo-site-two.vercel.app/" class="card card-4">
+                <div class="icon-wrapper">
+                    <i class="fas fa-plane"></i>
+                </div>
+                <h2>Travel Agency</h2>
+                <p>Travel packages, hotel bookings, and custom trip planning services</p>
+                <span class="card-tag">Travel & Tours</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
